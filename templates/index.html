@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <h1>{{ S('hero_title') or brand_name }}</h1>
+    <p>{{ S('hero_subtitle') }}</p>
+    <div class="cta">
+      {% if site_links.discord %}<a class="btn" href="{{ site_links.discord }}" target="_blank">{{ S('hero_cta_text') or 'Связаться' }}</a>{% endif %}
+      <a class="btn ghost" href="#services">Наши услуги</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="container">
+    <h2 class="section-title">Услуги</h2>
+    <p class="section-sub">Выберите пакет — или закажите индивидуальное решение.</p>
+    <div class="grid cols-3">
+      {% for s in services %}
+      <div class="card">
+        <h3>{{ s.title }}</h3>
+        {% if s.price %}<div class="price">{{ s.price }}</div>{% endif %}
+        <p>{{ s.description }}</p>
+      </div>
+      {% else %}
+        <p class="section-sub">Скоро здесь появятся услуги.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if reviews %}
+<section class="block">
+  <div class="container">
+    <h2 class="section-title">Отзывы</h2>
+    <p class="section-sub">Что говорят наши клиенты.</p>
+    <div class="grid cols-3">
+      {% for r in reviews %}
+      <div class="card">
+        <div class="stars">{{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }}</div>
+        <p style="margin:10px 0;">«{{ r.text }}»</p>
+        <div style="color:var(--muted);font-size:13px;">— {{ r.author or 'Аноним' }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if news %}
+<section class="block">
+  <div class="container">
+    <h2 class="section-title">Новости</h2>
+    <div class="grid cols-3">
+      {% for n in news %}
+      <div class="card">
+        <h3>{{ n.title }}</h3>
+        <p>{{ n.body }}</p>
+        <div style="color:var(--muted);font-size:12px;margin-top:10px;">{{ n.created_at.strftime('%d.%m.%Y') }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if partners %}
+<section class="block">
+  <div class="container">
+    <h2 class="section-title">Партнёры</h2>
+    <div class="grid cols-3">
+      {% for p in partners %}
+      <a class="card" href="{{ p.url or '#' }}" target="_blank" style="display:flex;align-items:center;gap:14px;">
+        {% if p.logo_url %}<img src="{{ p.logo_url }}" style="width:50px;height:50px;border-radius:10px;object-fit:cover;">{% endif %}
+        <div><h3 style="margin:0">{{ p.name }}</h3></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}
